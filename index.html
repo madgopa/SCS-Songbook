@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Śrī Caitanya Saṅgha Songbook</title>
+<meta name="theme-color" content="#e57a1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Songbook">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* VOICE: devotional, calm, unhurried — a book you sing from, not a website.
+   IDEA: the pocket kīrtana book passed around the temple room.
+   PICTURE: the open song itself; a marigold band with a lotus on the cover.
+   COLOUR+TYPE: marigold field, deep kumkum ink, lotus-pink accent; Gentium (made for diacritics) + Figtree.
+   LAYOUT: one reading column; search and chips on top, list below, sticky tools when singing. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#17100c);--ink:light-dark(#2b1810,#f6e9dc);--soft:light-dark(#7a5f50,#b9a191);
+--band:light-dark(#e57a1c,#8a3f0e);--bandink:#fff8ef;--line:light-dark(#efe2d6,#33241c);
+--card:light-dark(#fff7ef,#21170f);--acc:light-dark(#c2305f,#ff8fb0);--chip:light-dark(#fbeadb,#2c1d14);
+--fs:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.serif{font-family:"Gentium Book Plus","Gentium Plus","Charis SIL","Noto Serif",Georgia,serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right))}
+header.cover{background:var(--band);color:var(--bandink);padding:calc(28px + env(safe-area-inset-top)) 0 26px;position:relative;overflow:hidden}
+header.cover .logo{position:absolute;right:max(4vw,12px);top:50%;transform:translateY(-50%);margin-top:calc(env(safe-area-inset-top)/2);height:150px;width:auto;mix-blend-mode:multiply;opacity:.9;pointer-events:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header.cover .logo{filter:invert(1);mix-blend-mode:screen}}
+:root[data-theme=dark] header.cover .logo{filter:invert(1);mix-blend-mode:screen}
+@media(max-width:600px){header.cover .logo{opacity:.28;right:-10px;height:115%}}
+header.cover h1,header.cover p{padding-right:clamp(0px,24vw,180px)}
+@media(max-width:600px){header.cover h1,header.cover p{padding-right:0}}
+header.cover h1{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(30px,7vw,44px);line-height:1.05;margin:0 0 6px;font-weight:700;text-wrap:balance;position:relative}
+header.cover p{margin:0;opacity:.9;position:relative}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 8px;border-bottom:1px solid var(--line)}
+.search input{width:100%;font:16px Figtree,system-ui,sans-serif;padding:12px 14px 12px 42px;border-radius:12px;border:1px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23a07a62' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 14px 50%/18px no-repeat;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips button{flex:none;padding:8px 14px;border-radius:99px;background:var(--chip);font-size:14px;font-weight:500;min-height:38px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+ul.list{list-style:none;margin:0;padding:4px 0 40px}
+.list li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.list a{flex:1;display:block;padding:14px 4px;color:inherit;text-decoration:none}
+.list .t{font-family:"Gentium Book Plus",Georgia,serif;font-size:19px;line-height:1.25;font-weight:700}
+.list .f{font-family:"Gentium Book Plus",Georgia,serif;font-style:italic;color:var(--soft);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .a{font-size:13px;color:var(--soft)}
+.star{width:44px;height:44px;flex:none;display:grid;place-items:center;color:var(--soft);font-size:22px}
+.star[aria-pressed=true]{color:var(--acc)}
+.sec{font-size:13px;font-weight:600;color:var(--soft);padding:18px 4px 4px;margin:0}
+.empty{color:var(--soft);padding:30px 4px;text-align:center}
+/* song view */
+.bar{position:sticky;top:0;z-index:6;background:var(--band);color:var(--bandink);padding-top:env(safe-area-inset-top)}
+.bar .wrap{display:flex;align-items:center;gap:2px;height:54px}
+.bar button{min-width:44px;height:44px;border-radius:10px;font-weight:600;font-size:15px;padding:0 8px}
+.bar button[aria-pressed=true]{background:rgba(255,255,255,.22)}
+.bar .sp{flex:1}
+.bar .star,.bar .star[aria-pressed=true]{color:var(--bandink)}
+.song h2{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:26px 0 6px;text-wrap:balance}
+.song .by{color:var(--soft);margin:0 0 6px}
+.song .note{background:var(--chip);border-radius:10px;padding:10px 14px;font-size:15px;margin:12px 0 0}
+.verse{padding:22px 0 18px;border-bottom:1px solid var(--line)}
+.verse:last-of-type{border-bottom:0}
+.num{font-size:13px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.lines{font-family:"Gentium Book Plus","Gentium Plus","Charis SIL","Noto Serif",Georgia,serif;font-size:var(--fs);line-height:1.5;font-style:italic}
+.lines div{padding-left:1.2em;text-indent:-1.2em}
+.tr{font-family:"Gentium Book Plus",Georgia,serif;font-size:calc(var(--fs)*.82);line-height:1.55;margin-top:10px;color:var(--ink);opacity:.86}
+.w{font-size:calc(var(--fs)*.7);line-height:1.5;color:var(--soft);margin-top:10px;font-family:"Gentium Book Plus",Georgia,serif}
+.hide-tr .tr,.hide-w .w{display:none}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:26px 0 calc(40px + env(safe-area-inset-bottom))}
+.pn a{display:block;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;min-height:44px}
+.pn a small{display:block;color:var(--soft);font-size:12px}
+.pn a span{font-family:"Gentium Book Plus",Georgia,serif;font-weight:700}
+.pn a.n{text-align:right;grid-column:2}
+.install{margin:14px 0 0;font-size:14px;color:var(--soft)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.song{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<main id="home">
+  <header class="cover">
+    <img class="logo" src="logo.png" alt="Sri Caitanya Sangha">
+    <div class="wrap">
+      <h1>Śrī Caitanya Saṅgha Songbook</h1>
+      <p id="count">Songs and prayers</p>
+    </div>
+  </header>
+  <div class="search"><div class="wrap">
+    <input id="q" type="search" placeholder="Search title, line or author" autocomplete="off" aria-label="Search songs">
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter"></div>
+  </div></div>
+  <div class="wrap"><ul class="list" id="list"></ul></div>
+</main>
+<section id="view" hidden>
+  <nav class="bar"><div class="wrap">
+    <button id="back" aria-label="Back to list">‹ Songs</button>
+    <span class="sp"></span>
+    <button id="smaller" aria-label="Smaller text">A−</button>
+    <button id="bigger" aria-label="Larger text">A+</button>
+    <button id="trBtn" aria-pressed="true" aria-label="Show translation">Tr</button>
+    <button id="wBtn" aria-pressed="false" aria-label="Show word meanings" hidden>W</button>
+    <button id="favBtn" class="star" aria-pressed="false" aria-label="Favorite">☆</button>
+  </div></nav>
+  <div class="wrap"><article class="song" id="song"></article></div>
+</section>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’‘']/g,'');
+const store={get(k,d){try{const v=localStorage.getItem('scs-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('scs-'+k,JSON.stringify(v))}catch(e){}}};
+let songs=[],favs=new Set(store.get('favs',[])),recent=store.get('recent',[]),cat='All';
+let fs=store.get('fs',20),showTr=store.get('tr',true),showW=store.get('w',false);
+const CATS=['Praṇāmas','Guru','Gaura, Nitāi, Advaita, Gaura-līlā','Kṛṣṇa, Balarāma, Rādhā, Kṛṣṇa-līlā','Holy Name','Prayers','Ārati'];
+
+function chips(){
+  const all=['All','★ Favorites','Recent',...CATS];
+  $('#chips').innerHTML=all.map(c=>`<button aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+}
+function row(s){
+  const f=s.verses[0]?.lines[0]||'';
+  return `<li><a href="#${s.id}"><div class="t">${esc(s.title)}</div><div class="f">${esc(f)}</div>${s.author?`<div class="a">${esc(s.author)}</div>`:''}</a><button class="star" data-fav="${s.id}" aria-pressed="${favs.has(s.id)}" aria-label="Favorite ${esc(s.title)}">${favs.has(s.id)?'★':'☆'}</button></li>`;
+}
+function list(){
+  const q=norm($('#q').value.trim());
+  let out=songs;
+  if(cat==='★ Favorites')out=songs.filter(s=>favs.has(s.id));
+  else if(cat==='Recent')out=recent.map(id=>songs.find(s=>s.id===id)).filter(Boolean);
+  else if(cat!=='All')out=songs.filter(s=>s.cat===cat);
+  let html='';
+  if(q){
+    const a=[],b=[];
+    for(const s of out){
+      if(s._k.includes(q))a.push(s);else if(s._t.includes(q))b.push(s);
+    }
+    html=a.map(row).join('')+(b.length?`<li><p class="sec">Found in translations</p></li>`+b.map(row).join(''):'');
+    if(!a.length&&!b.length)html=`<li class="empty">Nothing matches “${esc($('#q').value)}”.</li>`;
+  }else if(cat==='All'){
+    html=CATS.map(c=>{const g=songs.filter(s=>s.cat===c);return g.length?`<li><p class="sec">${esc(c)}</p></li>`+g.map(row).join(''):''}).join('');
+  }else{
+    html=out.length?out.map(row).join(''):`<li class="empty">${cat==='★ Favorites'?'Tap ☆ on a song to keep it here.':'Songs you open will show up here.'}</li>`;
+  }
+  $('#list').innerHTML=html;
+}
+function applyPrefs(){
+  document.documentElement.style.setProperty('--fs',fs+'px');
+  $('#song').classList.toggle('hide-tr',!showTr);
+  $('#song').classList.toggle('hide-w',!showW);
+  $('#trBtn').setAttribute('aria-pressed',showTr);
+  $('#wBtn').setAttribute('aria-pressed',showW);
+}
+function open(id){
+  const i=songs.findIndex(s=>s.id===id);
+  if(i<0){showHome();return}
+  const s=songs[i],p=songs[i-1],n=songs[i+1];
+  recent=[id,...recent.filter(x=>x!==id)].slice(0,15);store.set('recent',recent);
+  const hasW=s.verses.some(v=>v.w);
+  $('#wBtn').hidden=!hasW;
+  $('#favBtn').setAttribute('aria-pressed',favs.has(id));$('#favBtn').textContent=favs.has(id)?'★':'☆';
+  $('#song').innerHTML=`<h2>${esc(s.title)}</h2>${s.author?`<p class="by">${esc(s.author)}</p>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}`+
+    s.verses.map(v=>`<div class="verse"><div class="num">${esc(v.n)}</div><div class="lines">${v.lines.map(l=>`<div>${esc(l)}</div>`).join('')}</div>${v.w?`<div class="w">${esc(v.w)}</div>`:''}${v.tr?`<div class="tr">${esc(v.tr)}</div>`:''}</div>`).join('')+
+    `<div class="pn">${p?`<a href="#${p.id}"><small>‹ Previous</small><span>${esc(p.title)}</span></a>`:''}${n?`<a class="n" href="#${n.id}"><small>Next ›</small><span>${esc(n.title)}</span></a>`:''}</div>`;
+  applyPrefs();
+  $('#home').hidden=true;$('#view').hidden=false;
+  document.title=s.title+' · Songbook';
+  window.scrollTo(0,0);
+}
+let homeY=0;
+function showHome(){
+  $('#view').hidden=true;$('#home').hidden=false;document.title='Śrī Caitanya Saṅgha Songbook';
+  list();window.scrollTo(0,homeY);
+}
+function route(){const h=location.hash.slice(1);if(h&&songs.some(s=>s.id===h)){open(h)}else showHome()}
+
+$('#q').addEventListener('input',list);
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;chips();list()});
+$('#list').addEventListener('click',e=>{
+  const b=e.target.closest('[data-fav]');
+  if(b){const id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);store.set('favs',[...favs]);list();return}
+  if(e.target.closest('a'))homeY=window.scrollY;
+});
+$('#back').addEventListener('click',()=>{if(location.hash){history.replaceState(null,'',location.pathname+location.search)}showHome()});
+$('#smaller').addEventListener('click',()=>{fs=Math.max(14,fs-2);store.set('fs',fs);applyPrefs()});
+$('#bigger').addEventListener('click',()=>{fs=Math.min(40,fs+2);store.set('fs',fs);applyPrefs()});
+$('#trBtn').addEventListener('click',()=>{showTr=!showTr;store.set('tr',showTr);applyPrefs()});
+$('#wBtn').addEventListener('click',()=>{showW=!showW;store.set('w',showW);applyPrefs()});
+$('#favBtn').addEventListener('click',()=>{const id=location.hash.slice(1);if(!id)return;favs.has(id)?favs.delete(id):favs.add(id);store.set('favs',[...favs]);$('#favBtn').setAttribute('aria-pressed',favs.has(id));$('#favBtn').textContent=favs.has(id)?'★':'☆'});
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{
+  if($('#view').hidden||e.target.tagName==='INPUT')return;
+  const a=document.querySelector(e.key==='ArrowRight'?'.pn a.n':e.key==='ArrowLeft'?'.pn a:not(.n)':null);
+  if(a)location.hash=a.getAttribute('href');
+  if(e.key==='Escape')$('#back').click();
+});
+
+fetch('songs.json').then(r=>r.json()).then(d=>{
+  songs=d;
+  for(const s of songs){
+    s._k=norm([s.title,s.author,s.cat,...s.verses.flatMap(v=>v.lines)].join(' '));
+    s._t=norm(s.verses.map(v=>v.tr).join(' '));
+  }
+  $('#count').textContent=songs.length+' songs and prayers';
+  chips();route();
+}).catch(()=>{$('#list').innerHTML='<li class="empty">The songs could not be loaded. Check your connection and reopen.</li>'});
+
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
