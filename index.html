@@ -120,7 +120,7 @@ const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[
 const store={get(k,d){try{const v=localStorage.getItem('scs-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('scs-'+k,JSON.stringify(v))}catch(e){}}};
 let songs=[],favs=new Set(store.get('favs',[])),recent=store.get('recent',[]),cat='All';
 let fs=store.get('fs',20),showTr=store.get('tr',true),showW=store.get('w',false);
-const CATS=['Praṇāmas','Guru','Gaura-līlā','Kṛṣṇa-līlā','Holy Name','Prayers','Ārati','Prema-dhvani'];
+const CATS=['Praṇāmas','Guru','Gaura-līlā','Kṛṣṇa-līlā','Holy Name','Other Prayers','Ārati','Prema-dhvani'];
 const SUBS={'Gaura-līlā':['Gaura-līlā','Nityānanda','Advaita'],'Kṛṣṇa-līlā':['Kṛṣṇa-līlā','Rādhā']};
 const top=s=>{for(const k in SUBS)if(SUBS[k].includes(s.cat))return k;return s.cat};
 function group(c,head){const subs=SUBS[c];let h=head?`<li><p class="sec">${esc(c)}</p></li>`:'';if(subs){for(const sc of subs){const g=songs.filter(s=>s.cat===sc);if(g.length)h+=`<li><p class="sub">${esc(sc)}</p></li>`+g.map(row).join('')}}else h+=songs.filter(s=>s.cat===c).map(row).join('');return h}
