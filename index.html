@@ -54,6 +54,7 @@ ul.list{list-style:none;margin:0;padding:4px 0 40px}
 .list .a{font-size:13px;color:var(--soft)}
 .star{width:44px;height:44px;flex:none;display:grid;place-items:center;color:var(--soft);font-size:22px}
 .star[aria-pressed=true]{color:var(--acc)}
+.sub{font-family:"Gentium Book Plus",Georgia,serif;font-size:20px;font-weight:700;color:var(--acc);padding:20px 4px 2px;margin:0}
 .sec{font-size:13px;font-weight:600;color:var(--soft);padding:18px 4px 4px;margin:0}
 .empty{color:var(--soft);padding:30px 4px;text-align:center}
 /* song view */
@@ -119,7 +120,10 @@ const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[
 const store={get(k,d){try{const v=localStorage.getItem('scs-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('scs-'+k,JSON.stringify(v))}catch(e){}}};
 let songs=[],favs=new Set(store.get('favs',[])),recent=store.get('recent',[]),cat='All';
 let fs=store.get('fs',20),showTr=store.get('tr',true),showW=store.get('w',false);
-const CATS=['Praṇāmas','Guru','Gaura-līlā','Nitāi','Advaita','Kṛṣṇa, Balarāma, Rādhā, Kṛṣṇa-līlā','Holy Name','Prayers','Ārati','Prema-dhvani Prayers'];
+const CATS=['Praṇāmas','Guru','Gaura-līlā','Kṛṣṇa-līlā','Holy Name','Prayers','Ārati','Prema-dhvani'];
+const SUBS={'Gaura-līlā':['Gaura-līlā','Nityānanda','Advaita']};
+const top=s=>{for(const k in SUBS)if(SUBS[k].includes(s.cat))return k;return s.cat};
+function group(c,head){const subs=SUBS[c];let h=head?`<li><p class="sec">${esc(c)}</p></li>`:'';if(subs){for(const sc of subs){const g=songs.filter(s=>s.cat===sc);if(g.length)h+=`<li><p class="sub">${esc(sc)}</p></li>`+g.map(row).join('')}}else h+=songs.filter(s=>s.cat===c).map(row).join('');return h}
 
 function chips(){
   const all=['All','★ Favorites','Recent',...CATS];
@@ -134,7 +138,7 @@ function list(){
   let out=songs;
   if(cat==='★ Favorites')out=songs.filter(s=>favs.has(s.id));
   else if(cat==='Recent')out=recent.map(id=>songs.find(s=>s.id===id)).filter(Boolean);
-  else if(cat!=='All')out=songs.filter(s=>s.cat===cat);
+  else if(cat!=='All')out=songs.filter(s=>top(s)===cat);
   let html='';
   if(q){
     const a=[],b=[];
@@ -144,7 +148,9 @@ function list(){
     html=a.map(row).join('')+(b.length?`<li><p class="sec">Found in translations</p></li>`+b.map(row).join(''):'');
     if(!a.length&&!b.length)html=`<li class="empty">Nothing matches “${esc($('#q').value)}”.</li>`;
   }else if(cat==='All'){
-    html=CATS.map(c=>{const g=songs.filter(s=>s.cat===c);return g.length?`<li><p class="sec">${esc(c)}</p></li>`+g.map(row).join(''):''}).join('');
+    html=CATS.map(c=>songs.some(s=>top(s)===c)?group(c,true):'').join('');
+  }else if(CATS.includes(cat)){
+    html=group(cat,false);
   }else{
     html=out.length?out.map(row).join(''):`<li class="empty">${cat==='★ Favorites'?'Tap ☆ on a song to keep it here.':'Songs you open will show up here.'}</li>`;
   }
@@ -181,7 +187,7 @@ function showHome(){
 function route(){const h=location.hash.slice(1);if(h&&songs.some(s=>s.id===h)){open(h)}else showHome()}
 
 $('#q').addEventListener('input',list);
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;if(CATS.includes(c)){const g=songs.filter(s=>s.cat===c);if(g.length===1){homeY=window.scrollY;location.hash=g[0].id;return}}cat=c;chips();list()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;if(CATS.includes(c)){const g=songs.filter(s=>top(s)===c);if(g.length===1){homeY=window.scrollY;location.hash=g[0].id;return}}cat=c;chips();list()});
 $('#list').addEventListener('click',e=>{
   const b=e.target.closest('[data-fav]');
   if(b){const id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);store.set('favs',[...favs]);list();return}
