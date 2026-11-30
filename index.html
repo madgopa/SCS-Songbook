@@ -166,7 +166,7 @@ function open(id){
   $('#wBtn').hidden=!hasW;
   $('#favBtn').setAttribute('aria-pressed',favs.has(id));$('#favBtn').textContent=favs.has(id)?'★':'☆';
   $('#song').innerHTML=`<h2>${esc(s.title)}</h2>${s.author?`<p class="by">${esc(s.author)}</p>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}`+
-    s.verses.map(v=>`<div class="verse"><div class="num">${esc(v.n)}</div><div class="lines">${v.lines.map(l=>`<div>${esc(l)}</div>`).join('')}</div>${v.w?`<div class="w">${esc(v.w)}</div>`:''}${v.tr?`<div class="tr">${esc(v.tr)}</div>`:''}</div>`).join('')+
+    s.verses.map(v=>`<div class="verse">${v.n?`<div class="num">${esc(v.n)}</div>`:''}<div class="lines">${v.lines.map(l=>`<div>${esc(l)}</div>`).join('')}</div>${v.w?`<div class="w">${esc(v.w)}</div>`:''}${v.tr?`<div class="tr">${esc(v.tr)}</div>`:''}</div>`).join('')+
     `<div class="pn">${p?`<a href="#${p.id}"><small>‹ Previous</small><span>${esc(p.title)}</span></a>`:''}${n?`<a class="n" href="#${n.id}"><small>Next ›</small><span>${esc(n.title)}</span></a>`:''}</div>`;
   applyPrefs();
   $('#home').hidden=true;$('#view').hidden=false;
