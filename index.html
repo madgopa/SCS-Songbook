@@ -201,7 +201,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape')$('#back').click();
 });
 
-fetch('songs.json').then(r=>r.json()).then(d=>{
+fetch('songs.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   songs=d;
   for(const s of songs){
     s._k=norm([s.title,s.author,s.cat,...s.verses.flatMap(v=>v.lines)].join(' '));
