@@ -119,7 +119,7 @@ const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[
 const store={get(k,d){try{const v=localStorage.getItem('scs-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('scs-'+k,JSON.stringify(v))}catch(e){}}};
 let songs=[],favs=new Set(store.get('favs',[])),recent=store.get('recent',[]),cat='All';
 let fs=store.get('fs',20),showTr=store.get('tr',true),showW=store.get('w',false);
-const CATS=['Praṇāmas','Guru','Gaura, Nitāi, Advaita, Gaura-līlā','Kṛṣṇa, Balarāma, Rādhā, Kṛṣṇa-līlā','Holy Name','Prayers','Ārati'];
+const CATS=['Praṇāmas','Guru','Gaura, Nitāi, Advaita, Gaura-līlā','Kṛṣṇa, Balarāma, Rādhā, Kṛṣṇa-līlā','Holy Name','Prayers','Ārati','Prema-dhvani Prayers'];
 
 function chips(){
   const all=['All','★ Favorites','Recent',...CATS];
