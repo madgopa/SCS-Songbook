@@ -120,6 +120,7 @@ ul.list{list-style:none;margin:0;padding:4px 0 40px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’‘']/g,'');
+const fuzzy=s=>norm(s).replace(/[-‐–]/g,'').replace(/sh/g,'s').replace(/ch/g,'c').replace(/[wv]/g,'b').replace(/ri/g,'r');
 const store={get(k,d){try{const v=localStorage.getItem('scs-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('scs-'+k,JSON.stringify(v))}catch(e){}}};
 let songs=[],favs=new Set(store.get('favs',[])),recent=store.get('recent',[]),cat='All';
 let fs=store.get('fs',20),showTr=store.get('tr',true),showW=store.get('w',false);
@@ -137,7 +138,7 @@ function row(s){
   return `<li><a href="#${s.id}"><div class="t">${esc(s.title)}</div><div class="f">${esc(f)}</div>${s.author?`<div class="a">${esc(s.author)}</div>`:''}</a><button class="star" data-fav="${s.id}" aria-pressed="${favs.has(s.id)}" aria-label="Favorite ${esc(s.title)}">${favs.has(s.id)?'★':'☆'}</button></li>`;
 }
 function list(){
-  const q=norm($('#q').value.trim());
+  const q=fuzzy($('#q').value.trim());
   let out=songs;
   if(cat==='★ Favorites')out=songs.filter(s=>favs.has(s.id));
   else if(cat==='Recent')out=recent.map(id=>songs.find(s=>s.id===id)).filter(Boolean);
@@ -214,8 +215,8 @@ document.addEventListener('keydown',e=>{
 fetch('songs.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   songs=d;
   for(const s of songs){
-    s._k=norm([s.title,s.author,s.cat,...s.verses.flatMap(v=>v.lines)].join(' '));
-    s._t=norm(s.verses.map(v=>v.tr).join(' '));
+    s._k=fuzzy([s.title,s.author,s.cat,...s.verses.flatMap(v=>v.lines)].join(' '));
+    s._t=fuzzy(s.verses.map(v=>v.tr).join(' '));
   }
   $('#count').textContent=songs.length+' songs and prayers';
   chips();route();
